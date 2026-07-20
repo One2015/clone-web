@@ -1,0 +1,98 @@
+.stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--header-h);
+  bottom: var(--footer-h);
+  z-index: 10;
+  overflow: visible;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  will-change: transform, opacity;
+}
+
+/* Incoming */
+.inFwd {
+  animation: sceneInFwd 1.18s var(--ease-out-expo) 120ms both;
+}
+.inBack {
+  animation: sceneInBack 1.18s var(--ease-out-expo) 120ms both;
+}
+/* Outgoing */
+.outFwd {
+  animation: sceneOutFwd 1.18s var(--ease-out-expo) both;
+}
+.outBack {
+  animation: sceneOutBack 1.18s var(--ease-out-expo) both;
+}
+
+@keyframes sceneInFwd {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22vh, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes sceneInBack {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -22vh, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes sceneOutFwd {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -22vh, 0);
+  }
+}
+@keyframes sceneOutBack {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 22vh, 0);
+  }
+}
+
+/* Reduced motion: quiet opacity-only crossfade. */
+.reduced .inFwd,
+.reduced .inBack {
+  animation: sceneFadeIn 320ms ease-out both;
+}
+.reduced .outFwd,
+.reduced .outBack {
+  animation: sceneFadeOut 320ms ease-out both;
+}
+@keyframes sceneFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sceneFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

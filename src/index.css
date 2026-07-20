@@ -1,0 +1,158 @@
+/* ============================================================
+   Fonts — original public webfonts
+   ============================================================ */
+@font-face {
+  font-family: "Overused Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url("https://boilerlab.ai/_astro/OverusedGrotesk-Roman.CjlVX8Oq.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Overused Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url("https://boilerlab.ai/_astro/OverusedGrotesk-Medium.Dd_veWuy.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Overused Grotesk";
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url("https://boilerlab.ai/_astro/OverusedGrotesk-SemiBold.4t51KWdX.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://boilerlab.ai/_astro/jetbrains-mono-latin-400-normal.V6pRDFza.woff2") format("woff2");
+}
+
+/* ============================================================
+   Tokens
+   ============================================================ */
+:root {
+  --bg: #000;
+  --text: #d8dce8;
+  --accent: #eef2ff;
+  --muted: #8b8f9e;
+  --line: rgb(134 143 162 / 22%);
+  --panel: rgb(5 5 10 / 94%);
+  --header-desktop: 4.25rem;
+  --footer-desktop: 4.25rem;
+  --header-mobile: 3.625rem;
+  --footer-mobile: 3.75rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-display: "Overused Grotesk", Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  --header-h: var(--header-desktop);
+  --footer-h: var(--footer-desktop);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: var(--header-mobile);
+    --footer-h: var(--footer-mobile);
+  }
+}
+
+/* ============================================================
+   Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-display);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================================
+   Root shell
+   ============================================================ */
+#root {
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  color: var(--text);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visibility — monochrome friendly */
+:focus-visible {
+  outline: 2px solid rgba(238, 242, 255, 0.85);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Interface fade-in after preload (no white flash — base is already black) */
+.app-shell {
+  opacity: 0;
+  transition: opacity 620ms var(--ease-out-expo);
+}
+.app-shell.ready {
+  opacity: 1;
+}
+
+/* Shared display text treatment */
+.display-chroma {
+  color: #adb5c2;
+  font-weight: 500;
+  text-shadow: rgb(184 143 151 / 45%) -0.0688rem 0, rgb(134 163 188 / 45%) 0.0688rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

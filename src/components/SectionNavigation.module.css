@@ -1,0 +1,86 @@
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--footer-h);
+  z-index: 20;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Desktop: six-part horizontal track with dividers between items. */
+.track {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: rgba(221, 225, 236, 0.68);
+  white-space: nowrap;
+  transform: translateY(0);
+  transition: color 300ms ease-out, font-size 300ms ease-out, transform 300ms ease-out;
+  padding: 0.35rem 0;
+}
+
+.label.active {
+  color: #fff;
+  font-size: clamp(20px, 2vw, 28px);
+  transform: translateY(-0.42em);
+}
+
+.divider {
+  flex: 1 1 auto;
+  height: 1px;
+  min-width: 1.25rem;
+  background: var(--line);
+  margin: 0 0.9rem;
+}
+
+/* Mobile: horizontally scrollable flex row. */
+@media (max-width: 767px) {
+  .nav {
+    padding: 0 1rem;
+  }
+  .track {
+    gap: 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    justify-content: flex-start;
+    padding: 0 40%;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .label {
+    font-size: 20px;
+    transform: scale(0.62);
+    transform-origin: center;
+    transition: color 300ms ease-out, transform 300ms ease-out;
+  }
+  .label.active {
+    font-size: 20px;
+    transform: scale(1);
+    color: #fff;
+  }
+  .divider {
+    width: 34px;
+    min-width: 34px;
+    flex: 0 0 34px;
+    margin: 0;
+  }
+}
